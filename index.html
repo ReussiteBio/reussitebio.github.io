@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReussiteBio — Cours de Biologie pour Étudiants</title>
+<meta name="description" content="ReussiteBio : cours complets, QCM corrigés, TD et examens de biologie cellulaire et génétique pour étudiants en licence biologie.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -13,562 +14,91 @@
     --green: #2d6a4f;
     --green-light: #52b788;
     --green-pale: #d8f3dc;
-    --gold: #e9c46a;
     --text: #2c3e50;
     --muted: #7f8c8d;
     --border: #e8e0d0;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-  }
-
-  /* NAV */
-  nav {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
-  }
-
-  .nav-logo .dna {
-    width: 38px;
-    height: 38px;
-    background: var(--green);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-  }
-
-  .nav-logo-text {
-    font-family: 'Fraunces', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--dark);
-  }
-
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+  .nav-logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .nav-logo .dna { width: 38px; height: 38px; background: var(--green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .nav-logo-text { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); }
   .nav-logo-text span { color: var(--green-light); }
-
   .nav-links { display: flex; gap: 0.3rem; }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 400;
-    padding: 0.4rem 0.9rem;
-    border-radius: 20px;
-    transition: all 0.2s;
-  }
-
-  .nav-links a:hover {
-    background: var(--green-pale);
-    color: var(--green);
-  }
-
-  .nav-cta {
-    background: var(--green) !important;
-    color: white !important;
-    font-weight: 500 !important;
-  }
-
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 0.4rem 0.9rem; border-radius: 20px; transition: all 0.2s; }
+  .nav-links a:hover { background: var(--green-pale); color: var(--green); }
+  .nav-cta { background: var(--green) !important; color: white !important; font-weight: 500 !important; }
   .nav-cta:hover { background: var(--green-light) !important; }
 
-  /* HERO */
-  .hero {
-    background: var(--dark);
-    position: relative;
-    overflow: hidden;
-    padding: 5rem 2rem 4rem;
-    text-align: center;
-  }
+  .hero { background: var(--dark); position: relative; overflow: hidden; padding: 5rem 2rem 4rem; text-align: center; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(45,106,79,0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(82,183,136,0.2) 0%, transparent 50%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(82,183,136,0.15); border: 1px solid rgba(82,183,136,0.3); color: var(--green-light); padding: 0.4rem 1.2rem; border-radius: 30px; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem; position: relative; }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 1.5rem; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--green-light); }
+  .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto 2.5rem; position: relative; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary { background: var(--green-light); color: white; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; box-shadow: 0 4px 20px rgba(82,183,136,0.4); }
+  .btn-primary:hover { background: white; color: var(--green); transform: translateY(-2px); }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: white; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 400; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 50%, rgba(45,106,79,0.4) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(82,183,136,0.2) 0%, transparent 50%);
-  }
+  .stats { background: var(--white); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; color: var(--green); display: block; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(82,183,136,0.15);
-    border: 1px solid rgba(82,183,136,0.3);
-    color: var(--green-light);
-    padding: 0.4rem 1.2rem;
-    border-radius: 30px;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    position: relative;
-    animation: fadeDown 0.6s ease both;
-  }
+  section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-header { margin-bottom: 2.5rem; }
+  .section-tag { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-light); font-weight: 500; margin-bottom: 0.5rem; display: block; }
+  .section-header h2 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--dark); line-height: 1.2; }
 
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 900;
-    color: white;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    position: relative;
-    animation: fadeDown 0.6s ease 0.1s both;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--green-light);
-  }
-
-  .hero-sub {
-    font-size: 1.1rem;
-    color: rgba(255,255,255,0.6);
-    max-width: 560px;
-    margin: 0 auto 2.5rem;
-    position: relative;
-    animation: fadeDown 0.6s ease 0.2s both;
-  }
-
-  .hero-btns {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-    animation: fadeDown 0.6s ease 0.3s both;
-  }
-
-  .btn-primary {
-    background: var(--green-light);
-    color: white;
-    padding: 0.85rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.2s;
-    box-shadow: 0 4px 20px rgba(82,183,136,0.4);
-  }
-
-  .btn-primary:hover {
-    background: white;
-    color: var(--green);
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary {
-    background: rgba(255,255,255,0.1);
-    color: white;
-    padding: 0.85rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 400;
-    font-size: 0.95rem;
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255,255,255,0.2);
-    transform: translateY(-2px);
-  }
-
-  /* STATS */
-  .stats {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--green);
-    display: block;
-  }
-
-  .stat-label {
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  /* SECTIONS */
-  section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 4rem 2rem;
-  }
-
-  .section-header {
-    margin-bottom: 2.5rem;
-  }
-
-  .section-tag {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--green-light);
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-
-  .section-header h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--dark);
-    line-height: 1.2;
-  }
-
-  /* CATEGORIES */
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-
-  .cat-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.8rem 1.4rem;
-    text-decoration: none;
-    transition: all 0.25s;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cat-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--green-light);
-    transform: scaleX(0);
-    transition: transform 0.25s;
-  }
-
-  .cat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-    border-color: var(--green-light);
-  }
-
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .cat-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem 1.4rem; text-decoration: none; transition: all 0.25s; text-align: center; position: relative; overflow: hidden; }
+  .cat-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--green-light); transform: scaleX(0); transition: transform 0.25s; }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--green-light); }
   .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon { font-size: 2.2rem; display: block; margin-bottom: 0.8rem; }
+  .cat-card h3 { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+  .cat-card p { font-size: 0.82rem; color: var(--muted); }
 
-  .cat-icon {
-    font-size: 2.2rem;
-    display: block;
-    margin-bottom: 0.8rem;
-  }
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .article-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; transition: all 0.25s; display: flex; flex-direction: column; }
+  .article-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .article-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .article-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+  .article-tag { display: inline-block; font-size: 0.72rem; padding: 0.2rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .article-card h3 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.6rem; line-height: 1.3; }
+  .article-card p { font-size: 0.85rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+  .article-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 0.8rem; }
 
-  .cat-card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 0.3rem;
-  }
+  .featured { background: linear-gradient(135deg, var(--dark) 0%, #2d6a4f 100%); border-radius: 20px; padding: 3rem; color: white; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; margin-bottom: 3rem; }
+  .featured-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-light); margin-bottom: 0.8rem; }
+  .featured h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.2; }
+  .featured p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .featured-icon { font-size: 5rem; opacity: 0.8; }
 
-  .cat-card p {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .why-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; }
+  .why-icon { width: 44px; height: 44px; background: var(--green-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+  .why-card h4 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+  .why-card p { font-size: 0.85rem; color: var(--muted); }
 
-  /* ARTICLES */
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-  }
+  .newsletter { background: var(--green-pale); border-radius: 20px; padding: 3rem 2rem; text-align: center; border: 1px solid rgba(45,106,79,0.15); }
+  .newsletter h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; color: var(--dark); margin-bottom: 0.6rem; }
+  .newsletter p { color: var(--muted); margin-bottom: 1.5rem; }
+  .newsletter-form { display: flex; gap: 0.8rem; max-width: 440px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .newsletter-form input { flex: 1; min-width: 220px; padding: 0.8rem 1.2rem; border: 1px solid var(--border); border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; background: white; }
+  .newsletter-form button { background: var(--green); color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
 
-  .article-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: all 0.25s;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .article-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
-  }
-
-  .article-thumb {
-    height: 160px;
-    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .article-thumb::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-
-  .article-body {
-    padding: 1.4rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .article-tag {
-    display: inline-block;
-    background: var(--green-pale);
-    color: var(--green);
-    font-size: 0.72rem;
-    padding: 0.2rem 0.7rem;
-    border-radius: 20px;
-    margin-bottom: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .article-card h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 0.6rem;
-    line-height: 1.3;
-  }
-
-  .article-card p {
-    font-size: 0.85rem;
-    color: var(--muted);
-    flex: 1;
-    margin-bottom: 1rem;
-  }
-
-  .article-meta {
-    font-size: 0.78rem;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .article-meta span { display: flex; align-items: center; gap: 0.3rem; }
-
-  /* FEATURED */
-  .featured {
-    background: linear-gradient(135deg, var(--dark) 0%, #2d6a4f 100%);
-    border-radius: 20px;
-    padding: 3rem;
-    color: white;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: center;
-    margin-bottom: 4rem;
-  }
-
-  .featured-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--green-light);
-    margin-bottom: 0.8rem;
-  }
-
-  .featured h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-    line-height: 1.2;
-  }
-
-  .featured p {
-    color: rgba(255,255,255,0.65);
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .featured-icon {
-    font-size: 5rem;
-    opacity: 0.8;
-  }
-
-  /* WHY */
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.2rem;
-  }
-
-  .why-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.6rem;
-  }
-
-  .why-icon {
-    width: 44px;
-    height: 44px;
-    background: var(--green-pale);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-  }
-
-  .why-card h4 {
-    font-family: 'Fraunces', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 0.4rem;
-  }
-
-  .why-card p {
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-
-  /* NEWSLETTER */
-  .newsletter {
-    background: var(--green-pale);
-    border-radius: 20px;
-    padding: 3rem 2rem;
-    text-align: center;
-    border: 1px solid rgba(45,106,79,0.15);
-  }
-
-  .newsletter h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 0.6rem;
-  }
-
-  .newsletter p {
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .newsletter-form {
-    display: flex;
-    gap: 0.8rem;
-    max-width: 440px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .newsletter-form input {
-    flex: 1;
-    min-width: 220px;
-    padding: 0.8rem 1.2rem;
-    border: 1px solid var(--border);
-    border-radius: 50px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    outline: none;
-    background: white;
-  }
-
-  .newsletter-form input:focus { border-color: var(--green-light); }
-
-  .newsletter-form button {
-    background: var(--green);
-    color: white;
-    padding: 0.8rem 1.8rem;
-    border: none;
-    border-radius: 50px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .newsletter-form button:hover { background: var(--green-light); }
-
-  /* FOOTER */
-  footer {
-    background: var(--dark);
-    color: rgba(255,255,255,0.5);
-    padding: 2.5rem 2rem;
-    text-align: center;
-    font-size: 0.85rem;
-  }
-
-  footer .footer-logo {
-    font-family: 'Fraunces', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: white;
-    margin-bottom: 0.5rem;
-  }
-
+  footer { background: var(--dark); color: rgba(255,255,255,0.5); padding: 2.5rem 2rem; text-align: center; font-size: 0.85rem; }
+  footer .footer-logo { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
   footer .footer-logo span { color: var(--green-light); }
-
   footer p { margin-bottom: 1rem; }
-
   footer .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
   footer .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
   footer .footer-links a:hover { color: var(--green-light); }
-
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 
   @media (max-width: 600px) {
     .featured { grid-template-columns: 1fr; }
@@ -579,7 +109,6 @@
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <a href="https://reussitebio.blogspot.com" class="nav-logo">
     <div class="dna">🧬</div>
@@ -589,41 +118,26 @@
     <a href="#">Accueil</a>
     <a href="#">Cours</a>
     <a href="#">QCM</a>
-    <a href="#">TD</a>
-    <a href="#">Examens</a>
+    <a href="#">TD & Exercices</a>
     <a href="https://reussitebio.blogspot.com" class="nav-cta">Voir le blog →</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
   <div class="hero-badge">🎓 Plateforme d'aide aux étudiants en biologie</div>
   <h1>Réussis tes examens<br>de <em>Biologie</em></h1>
-  <p class="hero-sub">Cours complets, QCM corrigés, TD et examens — tout ce qu'il faut pour exceller en biologie cellulaire, moléculaire et de la reproduction.</p>
+  <p class="hero-sub">Cours complets, QCM corrigés, TD et exercices — tout ce qu'il faut pour exceller en biologie cellulaire et en génétique.</p>
   <div class="hero-btns">
     <a href="https://reussitebio.blogspot.com" class="btn-primary">📚 Accéder aux cours</a>
     <a href="https://reussitebio.blogspot.com/2026/04/qcm-biologie-cellulaire.html" class="btn-secondary">🧪 Faire un QCM</a>
   </div>
 </div>
 
-<!-- STATS -->
 <div class="stats">
-  <div class="stat">
-    <span class="stat-num">4+</span>
-    <span class="stat-label">Articles publiés</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">100%</span>
-    <span class="stat-label">Contenu gratuit</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">QCM</span>
-    <span class="stat-label">Avec corrections</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">🎯</span>
-    <span class="stat-label">Axé examens</span>
-  </div>
+  <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Articles publiés</span></div>
+  <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Contenu gratuit</span></div>
+  <div class="stat"><span class="stat-num">QCM</span><span class="stat-label">Avec corrections</span></div>
+  <div class="stat"><span class="stat-num">🎯</span><span class="stat-label">Axé examens</span></div>
 </div>
 
 <!-- CATEGORIES -->
@@ -643,25 +157,25 @@
       <h3>QCM Corrigés</h3>
       <p>Entraîne-toi avec des questions</p>
     </a>
-    <a href="https://reussitebio.blogspot.com" class="cat-card">
+    <a href="https://reussitebio.blogspot.com/2026/05/exercices-corriges-sur-la-mitose-et-la.html" class="cat-card">
       <span class="cat-icon">📝</span>
       <h3>TD & Exercices</h3>
       <p>Travaux dirigés avec corrigés</p>
     </a>
-    <a href="https://reussitebio.blogspot.com" class="cat-card">
-      <span class="cat-icon">📄</span>
-      <h3>Examens</h3>
-      <p>Sujets d'examens passés</p>
+    <a href="https://reussitebio.blogspot.com/2026/05/exercices-de-genetique-mendelienne.html" class="cat-card">
+      <span class="cat-icon">🧬</span>
+      <h3>Génétique</h3>
+      <p>Lois de Mendel et exercices</p>
     </a>
-    <a href="https://reussitebio.blogspot.com" class="cat-card">
+    <a href="https://reussitebio.blogspot.com/2026/05/la-mitose-definition-phases-schema-et.html" class="cat-card">
       <span class="cat-icon">🔬</span>
       <h3>Bio Cellulaire</h3>
       <p>Mitose, méiose, cycle cellulaire</p>
     </a>
     <a href="https://reussitebio.blogspot.com" class="cat-card">
-      <span class="cat-icon">🧬</span>
-      <h3>Reproduction</h3>
-      <p>Gamétogenèse, fécondation</p>
+      <span class="cat-icon">📄</span>
+      <h3>Examens</h3>
+      <p>Sujets d'examens passés</p>
     </a>
   </div>
 </section>
@@ -671,55 +185,80 @@
   <div class="featured">
     <div>
       <div class="featured-label">⭐ Article vedette</div>
-      <h2>La Mitose : Phases, Schémas<br>et Quantité d'ADN</h2>
-      <p>Un cours complet sur la mitose avec schémas pour chaque phase, évolution de la quantité d'ADN et comparaison avec la méiose. Indispensable pour vos examens.</p>
-      <a href="https://reussitebio.blogspot.com/2026/05/la-mitose-definition-phases-schema-et.html" class="btn-primary" style="display:inline-block">Lire le cours →</a>
+      <h2>Exercices de Génétique Mendélienne — Niveau Licence</h2>
+      <p>Série complète d'exercices corrigés sur la génétique mendélienne : QCM avancés, monohybridisme, dihybridisme et dominance incomplète.</p>
+      <a href="https://reussitebio.blogspot.com/2026/05/exercices-de-genetique-mendelienne.html" class="btn-primary" style="display:inline-block">Voir les exercices →</a>
     </div>
-    <div class="featured-icon">🔬</div>
+    <div class="featured-icon">🧬</div>
   </div>
 
-  <!-- ARTICLES RECENTS -->
+  <!-- ARTICLES -->
   <div class="section-header">
-    <span class="section-tag">🆕 Derniers articles</span>
-    <h2>Cours récents</h2>
+    <span class="section-tag">🆕 Tous les articles</span>
+    <h2>Cours et exercices disponibles</h2>
   </div>
   <div class="articles-grid">
+
+    <a href="https://reussitebio.blogspot.com/2026/05/exercices-de-genetique-mendelienne.html" class="article-card">
+      <div class="article-thumb" style="background:linear-gradient(135deg,#2d6a4f,#52b788)">🧬</div>
+      <div class="article-body">
+        <span class="article-tag" style="background:#d8f3dc;color:#2d6a4f">Génétique</span>
+        <h3>Exercices de Génétique Mendélienne — Série 2 Niveau L1</h3>
+        <p>QCM avancés, dominance incomplète, dihybridisme complexe et épistasie avec corrections détaillées.</p>
+        <div class="article-meta"><span>📅 Mai 2026</span><span>⏱ 20 min</span></div>
+      </div>
+    </a>
+
+    <a href="https://reussitebio.blogspot.com/2026/05/titre-la-meiose-definition-phases.html" class="article-card">
+      <div class="article-thumb" style="background:linear-gradient(135deg,#1a6b8a,#2196a6)">🔬</div>
+      <div class="article-body">
+        <span class="article-tag" style="background:#e3f2fd;color:#1a6b8a">Biologie Cellulaire</span>
+        <h3>La Méiose : Définition, Phases et Brassage Génétique</h3>
+        <p>Cours complet sur la méiose avec toutes les phases, le crossing-over et la comparaison avec la mitose.</p>
+        <div class="article-meta"><span>📅 Mai 2026</span><span>⏱ 8 min</span></div>
+      </div>
+    </a>
+
+    <a href="https://reussitebio.blogspot.com/2026/05/exercices-corriges-sur-la-mitose-et-la.html" class="article-card">
+      <div class="article-thumb" style="background:linear-gradient(135deg,#b5451b,#e07b39)">📝</div>
+      <div class="article-body">
+        <span class="article-tag" style="background:#fdebd0;color:#b5451b">TD & Exercices</span>
+        <h3>Exercices Corrigés sur la Mitose et la Méiose</h3>
+        <p>Série d'exercices corrigés : vrai/faux, quantité d'ADN, QCM et tableau comparatif.</p>
+        <div class="article-meta"><span>📅 Mai 2026</span><span>⏱ 10 min</span></div>
+      </div>
+    </a>
+
     <a href="https://reussitebio.blogspot.com/2026/05/la-mitose-definition-phases-schema-et.html" class="article-card">
-      <div class="article-thumb">🔬</div>
+      <div class="article-thumb" style="background:linear-gradient(135deg,#6a1a6b,#a621a6)">🔭</div>
       <div class="article-body">
-        <span class="article-tag">Biologie Cellulaire</span>
+        <span class="article-tag" style="background:#f3e5f5;color:#6a1a6b">Biologie Cellulaire</span>
         <h3>La Mitose : Définition, Phases et Quantité d'ADN</h3>
-        <p>Cours complet sur la mitose avec schémas détaillés de chaque phase et évolution de la quantité d'ADN.</p>
-        <div class="article-meta">
-          <span>📅 Mai 2026</span>
-          <span>⏱ 8 min</span>
-        </div>
+        <p>Cours complet sur la mitose avec schémas détaillés de chaque phase et évolution de l'ADN.</p>
+        <div class="article-meta"><span>📅 Mai 2026</span><span>⏱ 8 min</span></div>
       </div>
     </a>
+
     <a href="https://reussitebio.blogspot.com/2026/04/qcm-biologie-cellulaire.html" class="article-card">
-      <div class="article-thumb" style="background:linear-gradient(135deg,#1a6b8a,#2196a6)">✅</div>
+      <div class="article-thumb" style="background:linear-gradient(135deg,#1a4b6b,#2176a6)">✅</div>
       <div class="article-body">
-        <span class="article-tag" style="background:#e3f2fd;color:#1a6b8a">QCM</span>
+        <span class="article-tag" style="background:#e3f2fd;color:#1a4b6b">QCM</span>
         <h3>QCM Biologie Cellulaire — Série 1 avec Corrections</h3>
-        <p>40 questions de QCM sur la biologie cellulaire avec corrections détaillées pour préparer vos examens.</p>
-        <div class="article-meta">
-          <span>📅 Avril 2026</span>
-          <span>⏱ 15 min</span>
-        </div>
+        <p>40 questions de QCM sur la biologie cellulaire avec corrections détaillées.</p>
+        <div class="article-meta"><span>📅 Avril 2026</span><span>⏱ 15 min</span></div>
       </div>
     </a>
+
     <a href="https://reussitebio.blogspot.com/2026/04/qcm-biologie-cellulaire-et-corrections-p.html" class="article-card">
-      <div class="article-thumb" style="background:linear-gradient(135deg,#6a1a6b,#a621a6)">🧬</div>
+      <div class="article-thumb" style="background:linear-gradient(135deg,#1a3d6b,#2155a6)">✅</div>
       <div class="article-body">
-        <span class="article-tag" style="background:#f3e5f5;color:#6a1a6b">QCM</span>
+        <span class="article-tag" style="background:#e8eaf6;color:#1a3d6b">QCM</span>
         <h3>QCM Biologie Cellulaire — Série 2 avec Corrections</h3>
-        <p>Deuxième série de 40 questions pour approfondir vos connaissances en biologie cellulaire.</p>
-        <div class="article-meta">
-          <span>📅 Avril 2026</span>
-          <span>⏱ 15 min</span>
-        </div>
+        <p>Deuxième série de questions pour approfondir vos connaissances en biologie cellulaire.</p>
+        <div class="article-meta"><span>📅 Avril 2026</span><span>⏱ 15 min</span></div>
       </div>
     </a>
+
   </div>
 </section>
 
@@ -731,26 +270,10 @@
       <h2>Le meilleur allié pour tes révisions</h2>
     </div>
     <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">📖</div>
-        <h4>Cours clairs</h4>
-        <p>Des explications simples et structurées, adaptées aux étudiants de licence.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">🖼️</div>
-        <h4>Schémas pédagogiques</h4>
-        <p>Des images et schémas pour mieux visualiser et mémoriser les concepts.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">✅</div>
-        <h4>QCM corrigés</h4>
-        <p>Entraîne-toi avec des QCM type examen avec corrections détaillées.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">🆓</div>
-        <h4>100% gratuit</h4>
-        <p>Tout le contenu est accessible gratuitement, sans inscription.</p>
-      </div>
+      <div class="why-card"><div class="why-icon">📖</div><h4>Cours clairs</h4><p>Des explications simples et structurées, adaptées aux étudiants de licence.</p></div>
+      <div class="why-card"><div class="why-icon">🖼️</div><h4>Schémas pédagogiques</h4><p>Des images et schémas pour mieux visualiser et mémoriser les concepts.</p></div>
+      <div class="why-card"><div class="why-icon">✅</div><h4>QCM corrigés</h4><p>Entraîne-toi avec des QCM type examen avec corrections détaillées.</p></div>
+      <div class="why-card"><div class="why-icon">🆓</div><h4>100% gratuit</h4><p>Tout le contenu est accessible gratuitement, sans inscription.</p></div>
     </div>
   </div>
 </section>
@@ -759,7 +282,7 @@
 <section>
   <div class="newsletter">
     <h2>🔔 Reçois les nouveaux cours</h2>
-    <p>Inscris-toi pour être averti dès qu'un nouveau cours, QCM ou examen est publié.</p>
+    <p>Inscris-toi pour être averti dès qu'un nouveau cours, QCM ou exercice est publié.</p>
     <div class="newsletter-form">
       <input type="email" placeholder="Ton adresse email...">
       <button>S'inscrire</button>
@@ -767,10 +290,9 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-logo">Reussite<span>Bio</span></div>
-  <p>Blog dédié aux étudiants en biologie — Cours, QCM, TD et Examens</p>
+  <p>Blog dédié aux étudiants en biologie — Cours, QCM, TD et Exercices</p>
   <div class="footer-links">
     <a href="https://reussitebio.blogspot.com">Accueil</a>
     <a href="#">Cours</a>
